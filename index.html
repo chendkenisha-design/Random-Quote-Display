@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InspireMe | Premium Random Quote Generator</title>
+  <meta name="description" content="Generate beautiful, motivational, and inspirational quotes. Save your favorites, listen to quotes, and share with your friends.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Animated Gradients -->
+  <div class="gradient-bg">
+    <div class="g1"></div>
+    <div class="g2"></div>
+    <div class="g3"></div>
+  </div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Top Header Bar -->
+    <header class="app-header">
+      <div class="logo">
+        <i class="fa-solid fa-feather-pointed logo-icon"></i>
+        <span>InspireMe</span>
+      </div>
+      
+      <div class="header-actions">
+        <!-- Favorites Toggle Button -->
+        <button id="toggle-favorites-btn" class="header-btn" title="View Saved Quotes" aria-label="View Saved Quotes">
+          <i class="fa-solid fa-heart"></i>
+          <span id="fav-count" class="badge">0</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="header-btn" title="Toggle Light/Dark Mode" aria-label="Toggle Light/Dark Mode">
+          <i class="fa-solid fa-moon moon-icon"></i>
+          <i class="fa-solid fa-sun sun-icon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Category Selection Chips -->
+      <section class="categories-section" aria-label="Quote Categories">
+        <div class="categories-container">
+          <button class="category-chip active" data-category="all">All</button>
+          <button class="category-chip" data-category="inspiration">Inspiration</button>
+          <button class="category-chip" data-category="wisdom">Wisdom</button>
+          <button class="category-chip" data-category="success">Success</button>
+          <button class="category-chip" data-category="life">Life</button>
+          <button class="category-chip" data-category="creativity">Creativity</button>
+          <button class="category-chip" data-category="mindfulness">Mindfulness</button>
+        </div>
+      </section>
+
+      <!-- Main Card Container -->
+      <section class="quote-card-container">
+        
+        <div class="quote-card" id="quote-card">
+          <!-- Card Header Actions -->
+          <div class="card-header">
+            <span class="quote-category" id="quote-category">Inspiration</span>
+            <button id="favorite-quote-btn" class="card-action-btn favorite-btn" title="Save to Favorites" aria-label="Save to Favorites">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+
+          <!-- Quote Display Area -->
+          <div class="card-body">
+            <div class="quote-icon-top">
+              <i class="fa-solid fa-quote-left"></i>
+            </div>
+            
+            <div class="quote-text-wrapper">
+              <p class="quote-text" id="quote-text">
+                Loading inspirational quote for you...
+              </p>
+            </div>
+            
+            <div class="quote-author-wrapper">
+              <span class="author-dash">—</span>
+              <span class="quote-author" id="quote-author">Loading...</span>
+            </div>
+          </div>
+
+          <!-- Card Footer Actions -->
+          <div class="card-footer">
+            <div class="utility-actions">
+              <!-- Text to Speech -->
+              <button id="speak-btn" class="card-action-btn speak-btn" title="Read Aloud" aria-label="Read Aloud">
+                <i class="fa-solid fa-volume-high"></i>
+                <div class="audio-waves" id="audio-waves">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </button>
+
+              <!-- Copy to Clipboard -->
+              <button id="copy-btn" class="card-action-btn" title="Copy to Clipboard" aria-label="Copy to Clipboard">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+
+              <!-- Share Dropdown -->
+              <div class="share-dropdown-wrapper">
+                <button id="share-toggle-btn" class="card-action-btn" title="Share Quote" aria-label="Share Quote">
+                  <i class="fa-solid fa-share-nodes"></i>
+                </button>
+                <div class="share-menu" id="share-menu">
+                  <button class="share-item" data-platform="twitter">
+                    <i class="fa-brands fa-x-twitter"></i> Twitter / X
+                  </button>
+                  <button class="share-item" data-platform="whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- New Quote Button -->
+            <button id="new-quote-btn" class="primary-btn">
+              <span>Next Quote</span>
+              <i class="fa-solid fa-arrow-right-long"></i>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Elevate your mind, one quote at a time.</p>
+    </footer>
+
+  </div>
+
+  <!-- Favorites Drawer Panel -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="favorites-drawer" id="favorites-drawer">
+    <div class="drawer-header">
+      <h3>Saved Quotes</h3>
+      <button id="close-drawer-btn" class="close-btn" aria-label="Close Favorites Drawer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    
+    <div class="drawer-search">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input type="text" id="fav-search" placeholder="Search your saved quotes...">
+    </div>
+
+    <div class="drawer-content" id="fav-list-container">
+      <!-- Empty state will be dynamically managed by JS -->
+      <div class="empty-state">
+        <i class="fa-regular fa-heart-broken empty-icon"></i>
+        <p>No saved quotes yet.</p>
+        <span>Click the heart icon on any quote to save it here.</span>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button id="clear-all-favs" class="clear-all-btn">
+        <i class="fa-regular fa-trash-can"></i> Clear All Favorites
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Overlay -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
